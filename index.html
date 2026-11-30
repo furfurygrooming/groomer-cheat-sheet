@@ -133,56 +133,19 @@ nav .btn{min-height:40px;font-size:14px;border-color:var(--sky);color:var(--sky)
 .who-card .ico .smoke{animation:smoke 2.6s ease-in-out infinite}
 @keyframes smoke{50%{transform:translateY(-3px);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.who-card .ico .bl,.who-card .ico .smoke{animation:none}}
-/* flow circles */
-.dry .sec-title span{color:var(--butter)}
-.flow{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:0;position:relative}
-.ph{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;z-index:1}
-.ph svg{width:clamp(84px,10vw,130px);overflow:visible}
-.ph.pbig svg{width:clamp(130px,16vw,210px)}
-.ph:not(:last-child)::after{content:"";position:absolute;top:calc(clamp(84px,10vw,130px)/2);left:calc(50% + clamp(84px,10vw,130px)/2 + 4px);right:calc(-50% + clamp(84px,10vw,130px)/2 + 4px);height:2px;background:var(--coral);transform-origin:left;transform:scaleX(0);transition:transform .5s calc(var(--i)*.45s + .35s)}
-.ph.pbig::after{left:calc(50% + clamp(130px,16vw,210px)/2 + 4px)}
-.ph:has(+.pbig)::after{right:calc(-50% + clamp(130px,16vw,210px)/2 + 4px)}
-.ph.pbig::after,.ph.pbig+li::after{top:calc(clamp(130px,16vw,210px)/2)}
-.flow{align-items:flex-start}
-.ph:not(.pbig) svg{margin-top:calc((clamp(130px,16vw,210px) - clamp(84px,10vw,130px))/2)}
-.ph.pbig+li::after,.ph:has(+.pbig)::after{top:calc(clamp(130px,16vw,210px)/2)}
-.ph:not(.pbig)::after{top:calc(clamp(130px,16vw,210px)/2)}
-.on .ph::after{transform:scaleX(1)}
-.ph .fill{fill:rgba(255,255,255,.1)}
-.ph .ring,.ph .sk1,.ph .sk2{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform-origin:50px 50px}
-.ph .ring{stroke:var(--coral);stroke-width:4;transform:rotate(-90deg)}
-.ph .sk1{stroke:var(--sky);stroke-width:1.6}
-.ph .sk2{stroke:var(--butter);stroke-width:1.4}
-.on .ph .ring{animation:pdraw .8s calc(var(--i)*.45s) ease-out forwards}
-.on .ph .sk1{animation:pdraw 1.1s calc(var(--i)*.45s + .2s) ease-out forwards,pspin 14s linear infinite}
-.on .ph .sk2{animation:pdraw 1.1s calc(var(--i)*.45s + .35s) ease-out forwards,pspin 18s linear infinite reverse}
-@keyframes pdraw{to{stroke-dashoffset:0}}
-@keyframes pspin{to{transform:rotate(360deg)}}
-.ph .dots{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:.4 .6;opacity:0;transform-origin:50px 50px}
-.on .ph .dots{animation:pfade .4s calc(var(--i)*.45s + .6s) forwards,pspin 10s linear infinite}
-@keyframes pfade{to{opacity:1}}
-.ph text{font:400 30px Anton,sans-serif;fill:#fff;opacity:0}
-.ph.pbig text{font-size:34px}
-.on .ph text{animation:pfade .4s calc(var(--i)*.45s + .3s) forwards}
-.ph p{margin:0;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(8px);transition:.5s calc(var(--i)*.45s + .4s)}
-.on .ph p{opacity:1;transform:none}
-.ph b{font:400 clamp(22px,2.2vw,30px)/1 Anton,sans-serif;text-transform:uppercase;color:#fff}
-.ph span{font-size:14px;color:var(--sky);max-width:15ch}
-@media (max-width:760px){
- .flow{flex-direction:column;align-items:stretch;gap:22px}
- .ph{flex-direction:row;text-align:left;gap:18px}
- .ph svg,.ph:not(.pbig) svg{width:84px;margin:0;flex:none}
- .ph.pbig svg{width:120px;margin-left:-18px;margin-right:-18px}
- .ph::after,.ph:not(.pbig)::after,.ph.pbig::after,.ph.pbig+li::after,.ph:has(+.pbig)::after{left:41px;right:auto;top:88px;width:2px;height:22px;transform:scaleY(0);transform-origin:top}
- .ph.pbig::after{top:110px;height:12px}
- .on .ph::after{transform:scaleY(1)}
- .ph span{max-width:none}
-}
-@media (prefers-reduced-motion:reduce){.ph .ring,.ph .sk1,.ph .sk2{stroke-dashoffset:0;animation:none!important}.ph text,.ph p,.ph .dots{opacity:1!important;transform:none!important;animation:none!important}.ph::after{transform:none!important}}
-.ph svg{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.ph.act svg{transform:scale(1.22)}
-.ph b{transition:color .3s}.ph.act b{color:var(--butter)}
-@media (max-width:760px){.ph svg{transform-origin:center}}
+/* step stack */
+.dry{background:#fff!important;color:var(--navy)!important}
+.dry .sec-title,.dry .copy{text-align:center;margin-inline:auto}
+.dry .copy{max-width:46ch}
+.dry .sec-title{color:var(--navy)!important}.dry .sec-title span{color:var(--coral)!important}.dry .copy{color:#4a5570!important}
+.stack{list-style:none;margin:clamp(36px,5vw,56px) auto 0;padding:0;max-width:620px}
+.sk{position:relative;display:flex;align-items:center;gap:22px;background:var(--c);color:var(--t);border-radius:28px;padding:30px 32px;margin-top:-26px;padding-top:calc(30px + 26px);box-shadow:0 -6px 18px rgba(43,67,112,.12);
+ transform:translateY(-70%);opacity:0;transition:transform .7s cubic-bezier(.25,1.25,.4,1),opacity .35s}
+.sk:first-child{margin-top:0;padding-top:30px;transform:translateY(24px) scale(.96)}
+.sk.in{transform:none;opacity:1}
+.sk-n{font:400 clamp(40px,5vw,56px)/1 Anton,sans-serif;opacity:.55;min-width:1.2em}
+.sk b{font:400 clamp(30px,4vw,44px)/1 Anton,sans-serif;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.sk{transform:none!important;opacity:1!important;transition:none}}
 /* breeds bubbles */
 .brd-t{color:var(--blue);text-align:center;font-size:clamp(84px,17vw,220px)!important;line-height:.9}
 .names{justify-content:center;gap:10px!important;margin-top:clamp(28px,4vw,48px)!important;max-width:980px;margin-inline:auto}
@@ -559,9 +522,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
  <div class="wrap">
   <h2 class="sec-title" data-ru="Мытьё. Сушка. &lt;span&gt;Стрижка&lt;/span&gt;">Bath. Dry. <span>Cut</span></h2>
   <p class="copy">The order matters. The app walks you through it every time, so nothing gets forgotten when the dog is wiggling</p>
-  <ol class="flow" id="flow">
-   <li class="ph " style="--i:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M87.6 64.7 Q85.0 79.4 71.4 86.9 Q57.8 94.4 43.6 90.0 Q29.4 85.6 19.5 75.1 Q9.6 64.7 9.8 50.1 Q10.0 35.4 18.9 23.6 Q27.9 11.7 42.9 8.6 Q57.9 5.5 69.2 14.9 Q80.5 24.4 85.4 37.2 Q90.2 50.0 87.6 64.7"/><path class="sk2" pathLength="1" d="M91.8 67.3 Q84.6 84.6 67.3 88.9 Q50.0 93.1 34.7 86.9 Q19.4 80.6 10.6 65.3 Q1.8 50.0 9.1 33.2 Q16.4 16.4 33.2 9.7 Q50.0 2.9 65.8 10.6 Q81.7 18.3 90.3 34.2 Q98.9 50.0 91.8 67.3"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">1</text></svg><p><b>Prep</b></p></li><li class="ph " style="--i:1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M85.8 62.8 Q80.6 75.7 69.0 83.6 Q57.3 91.6 43.6 88.2 Q29.8 84.9 21.3 74.2 Q12.7 63.6 11.5 49.6 Q10.3 35.6 18.6 22.8 Q26.9 10.0 42.4 7.7 Q57.9 5.4 71.2 13.2 Q84.5 21.0 87.7 35.5 Q91.0 50.0 85.8 62.8"/><path class="sk2" pathLength="1" d="M90.2 66.8 Q83.6 83.6 66.8 90.8 Q50.0 97.9 32.7 91.2 Q15.5 84.5 9.0 67.3 Q2.5 50.0 9.0 32.8 Q15.5 15.5 32.8 11.3 Q50.0 7.0 66.2 12.3 Q82.4 17.6 89.6 33.8 Q96.8 50.0 90.2 66.8"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">2</text></svg><p><b>Bath</b></p></li><li class="ph " style="--i:2"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M86.3 63.0 Q80.9 75.9 69.3 84.7 Q57.7 93.5 43.9 88.9 Q30.2 84.4 19.7 74.6 Q9.3 64.8 10.0 50.2 Q10.6 35.6 20.4 25.7 Q30.2 15.7 43.8 11.7 Q57.5 7.6 68.8 16.1 Q80.2 24.7 85.9 37.3 Q91.6 50.0 86.3 63.0"/><path class="sk2" pathLength="1" d="M89.4 67.3 Q84.6 84.6 67.3 89.1 Q50.0 93.6 33.3 88.5 Q16.5 83.5 11.6 66.7 Q6.7 50.0 12.6 34.3 Q18.6 18.6 34.3 9.7 Q50.0 0.8 65.6 9.8 Q81.2 18.8 87.7 34.4 Q94.2 50.0 89.4 67.3"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">3</text></svg><p><b>Dry</b></p></li><li class="ph pbig" style="--i:3"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M88.0 63.6 Q82.5 77.3 70.0 85.1 Q57.6 92.9 43.6 89.1 Q29.6 85.3 18.5 75.4 Q7.3 65.5 7.3 50.0 Q7.2 34.4 17.6 23.1 Q27.9 11.7 42.5 11.0 Q57.0 10.2 70.0 16.3 Q83.1 22.3 88.3 36.1 Q93.6 50.0 88.0 63.6"/><path class="sk2" pathLength="1" d="M89.2 66.4 Q82.8 82.8 66.4 90.8 Q50.0 98.7 33.8 90.6 Q17.6 82.4 10.8 66.2 Q3.9 50.0 10.5 33.5 Q17.1 17.1 33.5 11.6 Q50.0 6.0 66.3 11.7 Q82.6 17.4 89.1 33.7 Q95.7 50.0 89.2 66.4"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">4</text></svg><p><b>Cut</b></p></li><li class="ph " style="--i:4"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M87.6 64.3 Q84.0 78.6 70.9 86.2 Q57.7 93.7 42.4 91.7 Q27.1 89.6 19.5 76.7 Q11.9 63.9 11.7 49.9 Q11.6 36.0 20.7 25.6 Q29.9 15.1 43.5 12.4 Q57.1 9.7 70.7 15.5 Q84.3 21.2 87.7 35.6 Q91.1 50.0 87.6 64.3"/><path class="sk2" pathLength="1" d="M88.5 66.7 Q83.4 83.4 66.7 90.2 Q50.0 97.0 32.7 90.8 Q15.5 84.5 10.5 67.3 Q5.5 50.0 12.0 34.3 Q18.6 18.6 34.3 10.5 Q50.0 2.5 66.6 9.6 Q83.2 16.8 88.4 33.4 Q93.5 50.0 88.5 66.7"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><circle class="dots" cx="50" cy="50" r="44" pathLength="60"/><text x="50" y="62" text-anchor="middle">5</text></svg><p><b>Photo</b></p></li>
-  </ol>
+  <ol class="stack" id="flow"><li class="sk" style="--i:0;--c:#C9DCF7;--t:#2B4370;z-index:10"><span class="sk-n">1</span><b>Prep</b></li><li class="sk" style="--i:1;--c:#9DBBE8;--t:#2B4370;z-index:9"><span class="sk-n">2</span><b>Bath</b></li><li class="sk" style="--i:2;--c:#7397CF;--t:#fff;z-index:8"><span class="sk-n">3</span><b>Dry</b></li><li class="sk" style="--i:3;--c:#4E6FA6;--t:#fff;z-index:7"><span class="sk-n">4</span><b>Cut</b></li><li class="sk" style="--i:4;--c:#2B4370;--t:#fff;z-index:6"><span class="sk-n">5</span><b>Photo</b></li></ol>
  </div>
 </section>
 
@@ -712,13 +673,7 @@ function checks(){$('#checks').innerHTML=ck.map((t,i)=>`<li><button type="button
  document.querySelectorAll('#checks button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;dn.has(i)?dn.delete(i):dn.add(i);checks();
 if(dn.size===ck.length){toast.textContent='Good dog. Good groomer. 🐶';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}})}
 checks();
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#flow').classList.add('on');o.disconnect()}},{threshold:.3}).observe($('#flow'));
-(()=>{const fl=$('#flow'),ph=[...fl.children],mob=matchMedia('(max-width:760px)');let raf=0;
- const upd=()=>{raf=0;const vh=innerHeight;let act=-1;
-  if(mob.matches){let best=1e9;ph.forEach((li,i)=>{const r=li.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.5);if(d<best&&d<vh*.35){best=d;act=i}})}
-  else{const r=fl.getBoundingClientRect();const p=(vh*.85-r.top)/(vh*.85-vh*.15);if(p>0&&p<1.15)act=Math.min(ph.length-1,Math.floor(Math.max(0,p)*ph.length))}
-  ph.forEach((li,i)=>li.classList.toggle('act',i===act))};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.6,rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('#flow .sk').forEach(li=>io.observe(li))})();
 
 $('#names').innerHTML=['Poodle','Yorkshire Terrier','Pomeranian','Shih Tzu','Miniature Schnauzer','Maltese','Maltipoo','Bichon Frise','Cocker Spaniel','Westie','Pekingese','Papillon','Chihuahua','Lhasa Apso','Cavalier King Charles','Chinese Crested','Jack Russell','Cairn Terrier','Scottish Terrier','Airedale','Golden Retriever','Samoyed','Corgi'].map((n,i)=>['Poodle','Yorkshire Terrier','Pomeranian'].includes(n)?`<span class="free" style="--i:${i}">${n}<i class="doodle">free</i></span>`:`<span style="--i:${i}">${n}</span>`).join('');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#names').classList.add('on');o.disconnect()}},{threshold:.2}).observe($('#names'));

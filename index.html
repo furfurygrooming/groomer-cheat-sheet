@@ -14,7 +14,8 @@ COLOUR and TYPE: app palette — blue #5778AB / navy #2B4370 / sky #C3DBFF, peac
 LAYOUT: full-bleed bands, diagonal ticker, play-with-it sections, stacks to one column under 760px.
 */
 @font-face{font-family:Caveat;src:url(fonts/Caveat-Bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:Anton;src:url(fonts/Anton-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF}
+@font-face{font-family:Anton;src:url(fonts/Oswald-Bold-cyr.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+2116}
 @font-face{font-family:Roboto;src:url(fonts/Roboto-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/Roboto-Bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/Roboto-Black.woff) format("woff");font-weight:900;font-display:swap}
@@ -227,6 +228,15 @@ nav .btn{min-height:40px;font-size:14px;border-color:var(--sky);color:var(--sky)
 .tr tw-o.acc{overflow:visible}
 .tr tw-o.acc tw-i{transform:translateY(40%) scale(.4) rotate(-8deg);opacity:0;transition:transform .6s cubic-bezier(.3,1.7,.5,1),opacity .3s;transition-delay:calc(var(--k) * 90ms + 120ms)}
 .tr.in tw-o.acc tw-i{transform:none;opacity:1}
+/* language switch */
+.hero{position:relative}
+.langsw{position:absolute;top:16px;left:max(5vw,16px);z-index:6;display:flex;background:rgba(255,255,255,.18);border-radius:99px;padding:4px;gap:2px}
+.langsw button{border:0;background:none;color:#fff;font:700 14px Roboto,system-ui,sans-serif;height:34px;min-width:44px;border-radius:99px;cursor:pointer;letter-spacing:.5px}
+.langsw button.on{background:#fff;color:var(--navy)}
+html[lang=ru] .tabs button{font-size:15px}
+html[lang=ru] .names .free .doodle{font-size:20px!important;top:-16px}
+html[lang=ru] .hero h1{font-size:clamp(44px,15.5vw,124px)}
+html[lang=ru] .brd-t{font-size:clamp(76px,15vw,200px)!important}
 /* ticker */
 .ticker{position:relative;z-index:5;height:0;overflow-x:clip;overflow-y:visible}
 .ticker+.band{padding-top:clamp(72px,8vw,110px)}
@@ -416,13 +426,14 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 </svg>
 
 <header class="band hero grid">
+ <div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
  <div class="wrap hero-grid" id="top">
   <div>
    <div class="ttl">
     
     <div class="d-badge" aria-label="For beginners"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58"/><defs><path id="ring" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0"/></defs><g class="rot"><text text-anchor="middle"><textPath href="#ring" startOffset="67.5">FOR BEGINNERS</textPath></text><text text-anchor="middle"><textPath href="#ring" startOffset="202.6">FOR BEGINNERS</textPath></text><circle class="dot" cx="12.5" cy="60.0" r="2.2"/><circle class="dot" cx="107.5" cy="60.0" r="2.2"/></g><g class="paw" transform="translate(60 60) scale(1.12) translate(-60 -57)"><ellipse cx="60" cy="68" rx="15" ry="12.5"/><ellipse cx="42" cy="50" rx="6" ry="8" transform="rotate(-20 42 50)"/><ellipse cx="53.5" cy="42" rx="6" ry="8.5" transform="rotate(-6 53.5 42)"/><ellipse cx="66.5" cy="42" rx="6" ry="8.5" transform="rotate(6 66.5 42)"/><ellipse cx="78" cy="50" rx="6" ry="8" transform="rotate(20 78 50)"/></g></svg></div>
     <svg class="dd d-spark s1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg>
-    <h1 aria-label="Grooming cheat sheet"><span class="w1" aria-hidden="true">Grooming</span> <span aria-hidden="true">cheat sheet</span></h1>
+    <h1 aria-label="Grooming cheat sheet" data-ru-label="Шпаргалка грумера" data-ru="&lt;span class=&quot;w1&quot; aria-hidden=&quot;true&quot;&gt;Шпаргалка&lt;/span&gt; &lt;span aria-hidden=&quot;true&quot;&gt;грумера&lt;/span&gt;"><span class="w1" aria-hidden="true">Grooming</span> <span aria-hidden="true">cheat sheet</span></h1>
     <svg class="dd d-wave" viewBox="0 0 290 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 Q14.0 2 24.0 12 Q34.0 22 44.0 12 Q54.0 2 64.0 12 Q74.0 22 84.0 12 Q94.0 2 104.0 12 Q114.0 22 124.0 12 Q134.0 2 144.0 12 Q154.0 22 164.0 12 Q174.0 2 184.0 12 Q194.0 22 204.0 12 Q214.0 2 224.0 12 Q234.0 22 244.0 12 Q254.0 2 264.0 12 Q274.0 22 284.0 12"/></svg>
    </div>
    <p class="lead">Step-by-step cuts for 23 breeds: tools, photos and diagrams — right on the grooming table</p>
@@ -435,9 +446,9 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
   <div class="stage">
    <div class="phone" role="img" aria-label="The app: pick a breed, pick a cut, open the cut">
     <div class="screen" id="screen">
-     <img class="scr" src="img/flow-1.jpg" alt="">
-     <img class="scr" src="img/flow-2.jpg" alt="">
-     <img class="scr" src="img/flow-3.jpg" alt="">
+     <img class="scr" src="img/flow-1.jpg" data-ru-src="img/flow-1-ru.jpg" alt="">
+     <img class="scr" src="img/flow-2.jpg" data-ru-src="img/flow-2-ru.jpg" alt="">
+     <img class="scr" src="img/flow-3.jpg" data-ru-src="img/flow-3-ru.jpg" alt="">
      <span class="tap" id="tap"></span>
     </div>
    </div>
@@ -450,7 +461,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 
 <section class="band who">
  <div class="wrap">
-  <h2 class="sec-title">Who it’s <span>for</span></h2>
+  <h2 class="sec-title" data-ru="Для &lt;span&gt;кого&lt;/span&gt;">Who it’s <span>for</span></h2>
   <svg class="who-wave" viewBox="0 0 290 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 Q14 2 24 12 Q34 22 44 12 Q54 2 64 12 Q74 22 84 12 Q94 2 104 12 Q114 22 124 12 Q134 2 144 12 Q154 22 164 12 Q174 2 184 12 Q194 22 204 12 Q214 2 224 12 Q234 22 244 12 Q254 2 264 12 Q274 22 284 12"/></svg>
   <div class="who-cards">
    <article class="who-card c1"><h3 class="who-tag">Beginner groomers</h3>
@@ -483,7 +494,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 
 <section class="band feat" id="inside">
  <div class="wrap">
-  <h2 class="sec-title">For every cut there are <span>3 tabs</span></h2>
+  <h2 class="sec-title" data-ru="У каждой стрижки &lt;span&gt;3 вкладки&lt;/span&gt;">For every cut there are <span>3 tabs</span></h2>
   <div class="tabs" role="tablist" aria-label="App tabs">
    <span class="tab-pill" aria-hidden="true"></span>
    <button role="tab" aria-selected="true" aria-controls="p-tools" id="t-tools">Tools</button>
@@ -497,7 +508,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
      <p>Blades, combs, scissors and brushes for this cut — with lengths in millimetres, nothing to convert</p>
      <p class="mmfoot">* Lengths are a guide — adjust them to the owner’s wishes and the coat’s condition, e.g. go shorter on a matted coat</p>
     </div>
-    <div class="mini" role="img" aria-label="The Tools tab in the app: Yorkshire Terrier, Puppy cut"><div class="mini-scr"><img src="img/5-tools-puppy.jpg" alt=""></div></div>
+    <div class="mini" role="img" aria-label="The Tools tab in the app: Yorkshire Terrier, Puppy cut"><div class="mini-scr"><img src="img/5-tools-puppy.jpg" data-ru-src="img/5-tools-puppy-ru.jpg" alt=""></div></div>
    </article>
    <article class="panel" role="tabpanel" id="p-photos" aria-labelledby="t-photos">
     <div class="ptxt">
@@ -530,7 +541,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 <section class="band game">
  <div class="wrap two">
   <div>
-   <h2 class="sec-title">Give him <span>a trim</span></h2>
+   <h2 class="sec-title" data-ru="Подстриги &lt;span&gt;его&lt;/span&gt;">Give him <span>a trim</span></h2>
    <p class="copy">This one skipped a few appointments. Random clipping is fine for a game. For a real dog, you want a plan</p>
    <div class="meter"><span>Clipped</span><div class="bar"><i id="bar"></i></div><output id="pct">0%</output></div>
    <button class="reset" id="again" type="button">↺ Make him fluffy again</button>
@@ -546,7 +557,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 
 <section class="band dry">
  <div class="wrap">
-  <h2 class="sec-title">Bath. Dry. <span>Cut</span></h2>
+  <h2 class="sec-title" data-ru="Мытьё. Сушка. &lt;span&gt;Стрижка&lt;/span&gt;">Bath. Dry. <span>Cut</span></h2>
   <p class="copy">The order matters. The app walks you through it every time, so nothing gets forgotten when the dog is wiggling</p>
   <ol class="flow" id="flow">
    <li class="ph " style="--i:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M87.6 64.7 Q85.0 79.4 71.4 86.9 Q57.8 94.4 43.6 90.0 Q29.4 85.6 19.5 75.1 Q9.6 64.7 9.8 50.1 Q10.0 35.4 18.9 23.6 Q27.9 11.7 42.9 8.6 Q57.9 5.5 69.2 14.9 Q80.5 24.4 85.4 37.2 Q90.2 50.0 87.6 64.7"/><path class="sk2" pathLength="1" d="M91.8 67.3 Q84.6 84.6 67.3 88.9 Q50.0 93.1 34.7 86.9 Q19.4 80.6 10.6 65.3 Q1.8 50.0 9.1 33.2 Q16.4 16.4 33.2 9.7 Q50.0 2.9 65.8 10.6 Q81.7 18.3 90.3 34.2 Q98.9 50.0 91.8 67.3"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">1</text></svg><p><b>Prep</b><span>before photo, nails, ears</span></p></li><li class="ph " style="--i:1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M85.8 62.8 Q80.6 75.7 69.0 83.6 Q57.3 91.6 43.6 88.2 Q29.8 84.9 21.3 74.2 Q12.7 63.6 11.5 49.6 Q10.3 35.6 18.6 22.8 Q26.9 10.0 42.4 7.7 Q57.9 5.4 71.2 13.2 Q84.5 21.0 87.7 35.5 Q91.0 50.0 85.8 62.8"/><path class="sk2" pathLength="1" d="M90.2 66.8 Q83.6 83.6 66.8 90.8 Q50.0 97.9 32.7 91.2 Q15.5 84.5 9.0 67.3 Q2.5 50.0 9.0 32.8 Q15.5 15.5 32.8 11.3 Q50.0 7.0 66.2 12.3 Q82.4 17.6 89.6 33.8 Q96.8 50.0 90.2 66.8"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">2</text></svg><p><b>Bath</b><span>shampoo &amp; rinse</span></p></li><li class="ph " style="--i:2"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M86.3 63.0 Q80.9 75.9 69.3 84.7 Q57.7 93.5 43.9 88.9 Q30.2 84.4 19.7 74.6 Q9.3 64.8 10.0 50.2 Q10.6 35.6 20.4 25.7 Q30.2 15.7 43.8 11.7 Q57.5 7.6 68.8 16.1 Q80.2 24.7 85.9 37.3 Q91.6 50.0 86.3 63.0"/><path class="sk2" pathLength="1" d="M89.4 67.3 Q84.6 84.6 67.3 89.1 Q50.0 93.6 33.3 88.5 Q16.5 83.5 11.6 66.7 Q6.7 50.0 12.6 34.3 Q18.6 18.6 34.3 9.7 Q50.0 0.8 65.6 9.8 Q81.2 18.8 87.7 34.4 Q94.2 50.0 89.4 67.3"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">3</text></svg><p><b>Dry</b><span>blow-dry straight</span></p></li><li class="ph pbig" style="--i:3"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M88.0 63.6 Q82.5 77.3 70.0 85.1 Q57.6 92.9 43.6 89.1 Q29.6 85.3 18.5 75.4 Q7.3 65.5 7.3 50.0 Q7.2 34.4 17.6 23.1 Q27.9 11.7 42.5 11.0 Q57.0 10.2 70.0 16.3 Q83.1 22.3 88.3 36.1 Q93.6 50.0 88.0 63.6"/><path class="sk2" pathLength="1" d="M89.2 66.4 Q82.8 82.8 66.4 90.8 Q50.0 98.7 33.8 90.6 Q17.6 82.4 10.8 66.2 Q3.9 50.0 10.5 33.5 Q17.1 17.1 33.5 11.6 Q50.0 6.0 66.3 11.7 Q82.6 17.4 89.1 33.7 Q95.7 50.0 89.2 66.4"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><text x="50" y="62" text-anchor="middle">4</text></svg><p><b>Cut</b><span>paws, body, legs, face</span></p></li><li class="ph " style="--i:4"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="36"/><path class="sk1" pathLength="1" d="M87.6 64.3 Q84.0 78.6 70.9 86.2 Q57.7 93.7 42.4 91.7 Q27.1 89.6 19.5 76.7 Q11.9 63.9 11.7 49.9 Q11.6 36.0 20.7 25.6 Q29.9 15.1 43.5 12.4 Q57.1 9.7 70.7 15.5 Q84.3 21.2 87.7 35.6 Q91.1 50.0 87.6 64.3"/><path class="sk2" pathLength="1" d="M88.5 66.7 Q83.4 83.4 66.7 90.2 Q50.0 97.0 32.7 90.8 Q15.5 84.5 10.5 67.3 Q5.5 50.0 12.0 34.3 Q18.6 18.6 34.3 10.5 Q50.0 2.5 66.6 9.6 Q83.2 16.8 88.4 33.4 Q93.5 50.0 88.5 66.7"/><circle class="ring" cx="50" cy="50" r="39" pathLength="1"/><circle class="dots" cx="50" cy="50" r="44" pathLength="60"/><text x="50" y="62" text-anchor="middle">5</text></svg><p><b>Photo</b><span>the after shot</span></p></li>
@@ -556,14 +567,14 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 
 <section class="band breeds">
  <div class="wrap">
-  <h2 class="sec-title brd-t">23 breeds</h2>
+  <h2 class="sec-title brd-t" data-ru="23 породы">23 breeds</h2>
   <div class="names" id="names"></div>
  </div>
 </section>
 
 <section class="band price">
  <div class="wrap">
-  <h2 class="sec-title">Try free. <span>Unlock once.</span></h2>
+  <h2 class="sec-title" data-ru="Попробуй бесплатно. &lt;span&gt;Открой один раз.&lt;/span&gt;">Try free. <span>Unlock once.</span></h2>
   <div class="plans">
    <article class="tk tk-free">
     <header><span class="tk-tag">Free forever</span><p class="tk-price">$0</p><h3>3 breeds</h3></header>
@@ -583,7 +594,7 @@ details p{margin:0;padding:0 18px 16px;color:#4a5570;max-width:60ch}
 
 <section class="band faq grid">
  <div class="wrap qa">
-  <h2 class="sec-title">Questions and answers</h2>
+  <h2 class="sec-title" data-ru="Вопросы и ответы">Questions and answers</h2>
   <div id="faq"></div>
  </div>
 </section>
@@ -602,6 +613,24 @@ const BODY="M32.9,20.7 C30.7,23.8 30.3,26.2 29.8,28.9 C29.4,31.6 29.4,34.5 29.9,
 document.getElementById('head').setAttribute('d',HEAD);
 document.getElementById('body').setAttribute('d',BODY);
 const $=s=>document.querySelector(s);
+/* i18n */
+const LANGS_RU=['ru','uk','be','kk','ky','uz','tg','hy','az','ka','ro','lv','lt','et'];
+let LANG=(()=>{try{const v=localStorage.getItem('gr-lang');if(v==='ru'||v==='en')return v}catch(e){}const l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(x=>(x||'').toLowerCase().slice(0,2)).find(x=>x==='en'||LANGS_RU.includes(x));return l&&l!=='en'?'ru':'en'})();
+const RU={"Step-by-step cuts for 23 breeds: tools, photos and diagrams — right on the grooming table": "Пошаговые стрижки для 23 пород: инструменты, фото и схемы — прямо у грумерского стола", "GET IT ON": "ДОСТУПНО В", "Learn more": "Подробнее", "Before photo": "Фото до", "Nails": "Когти", "Bath": "Мытьё", "Ears": "Уши", "Dry": "Сушка", "Paw pads": "Лапы", "Body": "Корпус", "Legs": "Ноги", "Face": "Морда", "After photo": "Фото после", "Beginner groomers": "Начинающим грумерам", "It won’t replace your training — but it helps you find your way at the table with your first clients on your own": "Не заменит обучение, но поможет сориентироваться у стола с первыми самостоятельными клиентами", "Brave dog owners": "Смелым хозяевам", "Want to try trimming your own dog at home? Follow the steps one by one — tools, photos and diagrams included": "Хотите подстричь свою собаку дома? Идите по шагам — с инструментами, фото и схемами", "Tools": "Инструменты", "Photos": "Фото", "Steps": "Порядок", "Exactly what you need": "Ровно то, что нужно", "Blades, combs, scissors and brushes for this cut — with lengths in millimetres, nothing to convert": "Ножи, насадки, ножницы и щётки для этой стрижки — сразу в миллиметрах, ничего не нужно пересчитывать", "* Lengths are a guide — adjust them to the owner’s wishes and the coat’s condition, e.g. go shorter on a matted coat": "* Длина — ориентир: её можно менять по пожеланию хозяина и состоянию шерсти, например, если есть колтуны, берите нож короче", "The finished cut": "Готовая стрижка", "Side, front, back and head — so you know where you’re going": "Сбоку, спереди, сзади и голова — чтобы понимать, к чему идёте", "turn the dog": "поверни собаку", "Side": "Сбоку", "Front": "Спереди", "Back": "Сзади", "Head": "Голова", "A checklist for the table": "Чек-лист у стола", "From the before photo to the after photo, each step with a diagram of the real dog’s outline": "От фото «до» до фото «после», и к каждому шагу — схема на контуре настоящей собаки", "clipper": "машинка", "scissors": "ножницы", "zone border": "граница зон", "tap to try": "нажми и попробуй", "Bath & dry": "Мытьё и сушка", "swipe →": "листай →", "This one skipped a few appointments. Random clipping is fine for a game. For a real dog, you want a plan": "Этот пропустил пару визитов к грумеру. Стричь наугад — нормально для игры. Для настоящей собаки нужен план", "Clipped": "Подстрижено", "↺ Make him fluffy again": "↺ Снова лохматый", "drag to clip": "води, чтобы стричь", "fresh cut!": "свежая стрижка!", "The order matters. The app walks you through it every time, so nothing gets forgotten when the dog is wiggling": "Порядок важен. Приложение каждый раз ведёт по шагам, чтобы ничего не забыть, пока собака вертится", "Prep": "Подготовка", "before photo, nails, ears": "фото до, когти, уши", "shampoo & rinse": "шампунь и смыть", "blow-dry straight": "сушить феном в вытяжку", "Cut": "Стрижка", "paws, body, legs, face": "лапы, корпус, ноги, морда", "Photo": "Фото", "the after shot": "фото после", "Poodle": "Пудель", "free": "бесплатно", "Yorkshire Terrier": "Йоркширский терьер", "Pomeranian": "Померанский шпиц", "Shih Tzu": "Ши-тцу", "Miniature Schnauzer": "Цвергшнауцер", "Maltese": "Мальтезе", "Maltipoo": "Мальтипу", "Bichon Frise": "Бишон фризе", "Cocker Spaniel": "Кокер-спаниель", "Westie": "Вест-хайленд", "Pekingese": "Пекинес", "Papillon": "Папийон", "Chihuahua": "Чихуахуа", "Lhasa Apso": "Лхаса апсо", "Cavalier King Charles": "Кавалер-кинг-чарльз", "Chinese Crested": "Китайская хохлатая", "Jack Russell": "Джек-рассел", "Cairn Terrier": "Керн-терьер", "Scottish Terrier": "Скотч-терьер", "Airedale": "Эрдельтерьер", "Golden Retriever": "Золотистый ретривер", "Samoyed": "Самоед", "Corgi": "Корги", "Free forever": "Бесплатно навсегда", "3 breeds": "3 породы", "Poodle, Yorkie and Pomeranian": "Пудель, йорк и шпиц", "All their cuts, tools, photos and steps": "Все их стрижки, инструменты, фото и шаги", "Works offline": "Работает без интернета", "no sub­scrip­tion": "без под­пис­ки", "One purchase": "Одна покупка", "once, forever": "один раз и навсегда", "Everything": "Всё сразу", "All 23 breeds and 49 cuts": "Все 23 породы и 49 стрижек", "Every diagram and checklist": "Все схемы и чек-листы", "No ads, no account, no tracking": "Без рекламы, регистрации и слежки", "English and Russian": "Английский и русский", "Is it for beginners?": "Подойдёт новичку?", "Yes — that’s who it’s made for. Every cut is broken into small steps with lengths in millimetres, so you always know what comes next.": "Да, для новичков оно и сделано. Каждая стрижка разбита на маленькие шаги с длиной в миллиметрах, так что всегда понятно, что дальше.", "Does it work without internet?": "Работает без интернета?", "Yes. Everything — photos, diagrams and steps — is inside the app, so it works in any salon basement.": "Да. Всё — фото, схемы и шаги — внутри приложения, так что оно работает даже в салоне в подвале.", "What does the free version include?": "Что есть в бесплатной версии?", "Poodle, Yorkshire Terrier and Pomeranian with all their cuts, tools, photos and steps. The other breeds unlock with one purchase.": "Пудель, йоркширский терьер и померанский шпиц со всеми стрижками, инструментами, фото и шагами. Остальные породы открываются одной покупкой.", "Is it a subscription?": "Это подписка?", "No. You pay once and keep everything. No ads either.": "Нет. Платите один раз — и всё ваше навсегда. Рекламы тоже нет.", "Do you collect my data?": "Вы собираете мои данные?", "No. There’s no account, no analytics and no tracking. Your ticked steps stay on your phone.": "Нет. Ни регистрации, ни аналитики, ни слежки. Отмеченные шаги остаются только на вашем телефоне.", "Is there an iPhone version?": "А для iPhone есть?", "Android comes first. iPhone is next on the list.": "Сначала Android, iPhone — следующий в планах.", "Can I switch to Russian?": "Можно на английском?", "Yes — the app is in English with Russian as an option.": "Да — приложение на русском и английском, язык переключается одной кнопкой.", "Made by a groomer, for groomers. © 2026": "Сделано грумером для грумеров. © 2026", "Privacy policy": "Политика конфиденциальности", "We’re launching on Google Play very soon 🐾": "Совсем скоро запускаемся в Google Play 🐾", "Good dog. Good groomer. 🐶": "Хорошая собака. Хороший грумер. 🐶", "For beginners": "Для новичков", "FOR BEGINNERS": "ДЛЯ НОВИЧКОВ", "Get it on Google Play": "Скачать в Google Play", "The app: pick a breed, pick a cut, open the cut": "Приложение: выбери породу, стрижку и открой её", "App tabs": "Вкладки приложения", "The Tools tab in the app: Yorkshire Terrier, Puppy cut": "Вкладка «Инструменты»: йоркширский терьер, щенячья стрижка", "Yorkshire Terrier, side": "Йоркширский терьер, сбоку", "Yorkshire Terrier, front": "Йоркширский терьер, спереди", "Yorkshire Terrier, back": "Йоркширский терьер, сзади", "Yorkshire Terrier, head": "Йоркширский терьер, голова", "Angle": "Ракурс", "A shaggy dog you can clip by dragging": "Лохматая собака, которую можно подстричь, водя пальцем"};
+document.querySelectorAll('.langsw button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',b.dataset.l===LANG);b.onclick=()=>{if(b.dataset.l===LANG)return;try{localStorage.setItem('gr-lang',b.dataset.l)}catch(e){}location.reload()}});
+if(LANG==='ru'){
+ document.documentElement.lang='ru';document.title='Шпаргалка грумера';
+ document.querySelectorAll('[data-ru]').forEach(e=>e.innerHTML=e.dataset.ru);
+ document.querySelectorAll('[data-ru-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.ruLabel));
+ document.querySelectorAll('[data-ru-src]').forEach(e=>e.src=e.dataset.ruSrc);
+ const tn=n=>{const t=n.nodeValue,k=t.trim();if(k&&RU[k]!=null)n.nodeValue=t.replace(k,RU[k])};
+ const tel=root=>{if(root.nodeType===3){tn(root);return}if(root.nodeType!==1||root.closest&&root.closest('script,style'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())tn(n);
+  [root,...root.querySelectorAll('[aria-label],[alt],[placeholder]')].forEach(e=>{if(!e.getAttribute)return;['aria-label','alt','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v&&RU[v]!=null)e.setAttribute(a,RU[v])})})};
+ tel(document.body);
+ new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')tn(m.target);else m.addedNodes.forEach(tel)})).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* toast for "coming soon" */

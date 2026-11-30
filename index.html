@@ -14,8 +14,7 @@ COLOUR and TYPE: app palette — blue #5778AB / navy #2B4370 / sky #C3DBFF, peac
 LAYOUT: full-bleed bands, diagonal ticker, play-with-it sections, stacks to one column under 760px.
 */
 @font-face{font-family:Caveat;src:url(fonts/Caveat-Bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:Anton;src:url(fonts/Anton-Regular.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0000-03FF,U+1E00-1FFF,U+2000-2BFF}
-@font-face{font-family:Anton;src:url(fonts/Oswald-Bold-cyr.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Anton;src:url(fonts/Oswald-Bold.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/Roboto-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/Roboto-Bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Roboto;src:url(fonts/Roboto-Black.woff) format("woff");font-weight:900;font-display:swap}
@@ -236,7 +235,7 @@ nav .btn{min-height:40px;font-size:14px;border-color:var(--sky);color:var(--sky)
 .langsw button.on{background:#fff;color:var(--navy)}
 html[lang=ru] .tabs button{font-size:15px}
 html[lang=ru] .names .free .doodle{font-size:20px!important;top:-16px}
-html[lang=ru] .hero h1{font-size:clamp(44px,15.5vw,124px)}
+.hero h1{font-size:clamp(44px,15.5vw,124px)!important}
 html[lang=ru] .brd-t{font-size:clamp(76px,15vw,200px)!important}
 /* ticker */
 .ticker{position:relative;z-index:5;height:0;overflow-x:clip;overflow-y:visible}
@@ -249,7 +248,7 @@ html[lang=ru] .brd-t{font-size:clamp(76px,15vw,200px)!important}
 /* trim game */
 .game{background:var(--bg)}
 .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
-.sec-title{font-size:clamp(44px,6.4vw,86px);color:var(--line)}
+.sec-title{font-size:clamp(38px,6.4vw,86px);color:var(--line)}
 .sec-title span{color:var(--coral)}
 .copy{max-width:40ch;color:var(--muted);font-size:17px;margin:16px 0}
 .table{position:relative;background:var(--card);border-radius:28px;padding:16px;box-shadow:0 0 0 3px var(--line) inset}

@@ -201,7 +201,8 @@ nav .btn{min-height:40px;font-size:14px;border-color:var(--sky);color:var(--sky)
 /* pricing tickets */
 .price-cta{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
 .price .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);max-width:860px;margin:clamp(32px,4vw,48px) auto 0;align-items:stretch}
-.tk{position:relative;border-radius:28px;color:var(--navy);display:flex;flex-direction:column;--bgc:#fff}
+.tk{position:relative;border-radius:28px;color:var(--navy);display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;--bgc:#fff}
+.tk header{align-self:start}
 .tk-free{background:#fff}
 .tk-all{background:var(--peach);--bgc:var(--peach)}
 .tk header{padding:clamp(24px,3vw,32px) clamp(24px,3vw,32px) 22px;display:flex;flex-direction:column;gap:6px}
